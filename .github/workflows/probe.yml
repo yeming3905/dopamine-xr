@@ -1,0 +1,23 @@
+name: "probe-runner"
+
+on:
+  push:
+    branches:
+      - intel
+    paths:
+      - ".github/workflows/probe.yml"
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: uname -a
+
+  mac-intel:
+    runs-on: macos-15-intel
+    steps:
+      - run: |
+          uname -m
+          sw_vers
+          xcodebuild -version || true

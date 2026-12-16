@@ -25,12 +25,17 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
+      - name: Check Runner Arch
+        run: |
+          uname -m
+          sw_vers
+
       - name: Xcode Setup
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '16.4'
 
       - name: Checkout
         uses: actions/checkout@main
@@ -67,8 +72,8 @@ jobs:
           set -x
           git clone https://github.com/CRKatri/trustcache
           cd trustcache
-          export CFLAGS="$CFLAGS -I$(brew --prefix openssl)/include -arch arm64"
-          export LDFLAGS="$LDFLAGS -L$(brew --prefix openssl)/lib -arch arm64"
+          export CFLAGS="$CFLAGS -I$(brew --prefix openssl)/include"
+          export LDFLAGS="$LDFLAGS -L$(brew --prefix openssl)/lib"
           gmake -j$(sysctl -n hw.logicalcpu) OPENSSL=1
           sudo cp trustcache /opt/procursus/bin/
 
